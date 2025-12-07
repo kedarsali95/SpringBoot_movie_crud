@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Movie</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Global resets and base styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff; /* Changed to plain white background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333; /* Changed default text color to dark gray for readability on white background */
+        }
+
+        .form-container {
+            background-color: rgba(0, 0, 0, 0.85); /* Keep form dark for contrast */
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid rgba(229, 9, 20, 0.3);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .form-container:hover {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #e50914;
+            font-size: 2em;
+            font-weight: 700;
+            border-bottom: 2px solid #e50914;
+            padding-bottom: 10px;
+        }
+
+        .form-container form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #cccccc;
+            font-size: 1em;
+        }
+
+        input[type="text"], input[type="hidden"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #444;
+            border-radius: 6px;
+            font-size: 1em;
+            background-color: #2c2c2c;
+            color: #ffffff;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: #e50914;
+            box-shadow: 0 0 10px rgba(229, 9, 20, 0.6);
+            outline: none;
+        }
+
+        input[type="text"]::placeholder {
+            color: #999;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .btn-submit {
+            background: linear-gradient(180deg, #e50914 0%, #b2070f 100%);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 700;
+            width: 48%;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(180deg, #f40612 0%, #d10914 100%);
+        }
+
+        .btn-submit:active {
+            transform: translateY(2px);
+        }
+
+        .btn-back {
+            background: linear-gradient(180deg, #6c757d 0%, #545b62 100%);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: 700;
+            width: 48%;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-back:hover {
+            background: linear-gradient(180deg, #7a8288 0%, #62686d 100%);
+        }
+
+        .btn-back:active {
+            transform: translateY(2px);
+        }
+
+        @media (max-width: 480px) {
+            .form-container {
+                padding: 25px 15px;
+                max-width: 90%;
+            }
+
+            .form-container h2 {
+                font-size: 1.5em;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn-submit, .btn-back {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Edit Movie</h2>
+        
+        <form action="/edit" method="post">
+            <input type="hidden" name="id" th:value="${movie.id}">
+            
+            <div class="form-group">
+                <label for="name">Movie Name</label>
+                <input type="text" id="name" name="name" th:value="${movie.name}" placeholder="Enter movie name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="imageLink">Image Link</label>
+                <input type="text" id="imageLink" name="imageLink" th:value="${movie.imageLink}" placeholder="Enter image URL" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="genre">Genre</label>
+                <input type="text" id="genre" name="genre" th:value="${movie.genre}" placeholder="e.g., Action,Drama,Comedy" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="actor">Lead Actor</label>
+                <input type="text" id="actor" name="actor" th:value="${movie.actor}" placeholder="Enter actor name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="rating">Rating</label>
+                <input type="text" id="rating" name="rating" th:value="${movie.rating}" placeholder="e.g., 8.5" required>
+            </div>
+            
+            <div class="button-group">
+                <button type="submit" class="btn-submit">
+                    <span class="icon">🚀</span> Update Movie
+                </button>
+                <a href="/" class="btn-back">Back</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

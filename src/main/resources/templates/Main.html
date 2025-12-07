@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Movie Collection</title>
+    <style>
+        /* Basic resets and global styles */
+        body {
+            font-family: 'Arial', sans-serif; /* Clean, readable font */
+            background-color: #f8f9fa; /* Light background for better readability */
+            margin: 0;
+            padding: 0;
+            color: #333; /* Dark text for contrast */
+        }
+
+        .container {
+            max-width: 1200px; /* Limit width for larger screens */
+            margin: 0 auto; /* Center the container */
+            padding: 20px; /* Add some breathing room */
+        }
+
+        h1 {
+            text-align: center; /* Center the heading */
+            color: #007bff; /* Blue color for a modern feel */
+            margin-bottom: 30px; /* Space below the heading */
+            font-size: 2.5em; /* Larger font for emphasis */
+        }
+
+        /* Movies grid layout */
+        .movies-grid {
+            display: grid; /* Use CSS Grid for responsive layout */
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Auto-fit columns, minimum 250px wide */
+            gap: 20px; /* Space between grid items */
+            margin-bottom: 30px; /* Space below the grid */
+        }
+
+        /* Movie card styling */
+        .movie-card {
+            background-color: #ffffff; /* White background for cards */
+            border: 1px solid #e0e0e0; /* Subtle border */
+            border-radius: 8px; /* Rounded corners */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+            overflow: hidden; /* Ensure content doesn't overflow */
+            transition: transform 0.3s ease; /* Smooth hover effect */
+        }
+
+        .movie-card:hover {
+            transform: translateY(-5px); /* Slight lift on hover */
+        }
+
+        .movie-image {
+            width: 100%; /* Full width of the card */
+            height: auto; /* Maintain aspect ratio */
+            display: block; /* Remove any default spacing */
+            border-bottom: 1px solid #e0e0e0; /* Separator from content */
+        }
+
+        .movie-content {
+            padding: 15px; /* Internal padding for content */
+        }
+
+        .movie-title {
+            font-size: 1.5em; /* Larger font for titles */
+            color: #007bff; /* Match heading color */
+            margin-bottom: 10px; /* Space below title */
+        }
+
+        .movie-info {
+            margin-bottom: 8px; /* Space between info lines */
+            font-size: 1em; /* Standard font size */
+        }
+
+        .movie-info strong {
+            color: #6c757d; /* Subtle color for labels */
+        }
+
+        .rating {
+            font-weight: bold; /* Bold for emphasis */
+            color: #ffc107; /* Yellow for ratings to stand out */
+            margin-top: 10px; /* Space above rating */
+        }
+
+        /* Button styles */
+        .btn {
+            display: inline-block; /* Inline for flexibility */
+            padding: 10px 15px; /* Comfortable padding */
+            text-decoration: none; /* Remove underline */
+            border-radius: 4px; /* Rounded corners */
+            font-size: 1em; /* Standard font size */
+            text-align: center; /* Center text */
+            transition: background-color 0.3s ease; /* Smooth color transition */
+            margin-right: 10px; /* Space between buttons */
+        }
+
+        .btn-edit {
+            background-color: #ffc107; /* Yellow for edit */
+            color: #ffffff; /* White text */
+        }
+
+        .btn-edit:hover {
+            background-color: #e0a800; /* Darker yellow on hover */
+        }
+
+        .btn-delete {
+            background-color: #dc3545; /* Red for delete */
+            color: #ffffff; /* White text */
+        }
+
+        .btn-delete:hover {
+            background-color: #c82333; /* Darker red on hover */
+        }
+
+        .btn-add {
+            background-color: #28a745; /* Green for add */
+            color: #ffffff; /* White text */
+            margin-top: 20px; /* Space above add button */
+            display: block; /* Block to center it */
+            width: fit-content; /* Fit content width */
+            margin-left: auto; /* Center horizontally */
+            margin-right: auto; /* Center horizontally */
+        }
+
+        .btn-add:hover {
+            background-color: #218838; /* Darker green on hover */
+        }
+
+        /* Add movie container */
+        .add-movie-container {
+            text-align: center; /* Center the add button */
+        }
+
+        /* Media query for responsiveness */
+        @media (max-width: 768px) {
+            .movies-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Smaller cards on mobile */
+            }
+
+            h1 {
+                font-size: 2em; /* Smaller heading on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Movie Collection</h1>
+
+        <div class="movies-grid" th:if="${movies}">
+            <div class="movie-card" th:each="movie : ${movies}">
+                <img class="movie-image" th:src="${movie.imageLink}" alt="Movie Poster">
+                <div class="movie-content">
+                    <div class="movie-title" th:text="${movie.name}"></div>
+                    <div class="movie-info">
+                        <strong>Genre:</strong>
+                        <span th:text="${movie.genre}"></span>
+                    </div>
+                    <div class="movie-info">
+                        <strong>Actor:</strong>
+                        <span th:text="${movie.actor}"></span>
+                    </div>
+                    <div class="rating">
+                        <span th:text="${movie.rating}"></span> / 10
+                    </div>
+                    <div class="actions">
+                        <a class="btn btn-edit" th:href="@{'/edit/' + ${movie.id}}">✏️ Edit</a>
+                        <a class="btn btn-delete" th:href="@{'/delete/' + ${movie.id}}">🗑️ Delete</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="add-movie-container">
+            <a href="/add" class="btn btn-add">➕ Add New Movie</a>
+        </div>
+    </div>
+
+    <script th:if="${message}">
+        alert("[[${message}]]");  /* Fixed the alert syntax for better usability */
+    </script>
+</body>
+</html>
